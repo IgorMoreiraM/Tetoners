@@ -5,7 +5,9 @@
       "Bash(Select-Object FullName, PSIsContainer)",
       "Bash(ConvertTo-Json)",
       "PowerShell(Get-ChildItem *)",
-      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\igorm\\\\Documents\\\\Tetoners\" -Recurse -File | ForEach-Object { [PSCustomObject]@{ Name = $_.Name; FullPath = $_.FullName; Size = $_.Length } } | Format-Table)"
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\igorm\\\\Documents\\\\Tetoners\" -Recurse -File | ForEach-Object { [PSCustomObject]@{ Name = $_.Name; FullPath = $_.FullName; Size = $_.Length } } | Format-Table)",
+      "Bash(Get-ChildItem -Recurse -Include *.png, *.jpg, *.jpeg, *.svg, *.ico, *.webp -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object -ExpandProperty FullName)"
     ]
   }
 }
