@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\igorm\\\\Documents\\\\Tetoners\" -Recurse -Force)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(ConvertTo-Json)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\igorm\\\\Documents\\\\Tetoners\" -Recurse -File | ForEach-Object { [PSCustomObject]@{ Name = $_.Name; FullPath = $_.FullName; Size = $_.Length } } | Format-Table)"
+    ]
+  }
+}

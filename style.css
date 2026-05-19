@@ -1,0 +1,735 @@
+/* ============================================================
+   TETONERS — Arcane Cartography Design System
+   ============================================================ */
+
+:root {
+  --bg-void:        #020810;
+  --bg-deep:        #040c18;
+  --bg-navy:        #050d1a;
+  --bg-mid:         #08132200;
+  --bg-card:        #0b1929;
+  --bg-card-hover:  #0f2035;
+
+  --gold:           #c8960c;
+  --gold-bright:    #e8ac1a;
+  --gold-glow:      #ffd700;
+  --gold-dim:       #7a5c08;
+  --gold-text:      #d4a832;
+  --gold-pale:      #f5e09a;
+
+  --crimson:        #c91a1a;
+  --crimson-bright: #e02424;
+  --crimson-dark:   #7a0808;
+
+  --text-parchment: #e0d0b0;
+  --text-secondary: #9a8060;
+  --text-muted:     #5c4830;
+  --text-white:     #f4efe6;
+
+  --border-dark:    #141e2c;
+  --border-card:    #1a2840;
+
+  --w: 1160px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+body {
+  background-color: var(--bg-navy);
+  color: var(--text-parchment);
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.container {
+  max-width: var(--w);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.main-nav {
+  background: rgba(3, 9, 20, 0.96);
+  border-bottom: 1px solid var(--gold-dim);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  max-width: var(--w);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 1rem 1.4rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  right: 50%;
+  height: 2px;
+  background: var(--gold);
+  transition: left 0.2s, right 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold-bright);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  left: 1.4rem;
+  right: 1.4rem;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 5.5rem 2rem 4.5rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, #0e2040 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #050d1a 0%, transparent 60%),
+    var(--bg-void);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+}
+
+.stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hero-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 0 14px rgba(100, 140, 220, 0.5))
+    drop-shadow(0 0 28px rgba(200, 150, 12, 0.35));
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 8px  rgba(240, 180, 40, 1),
+    0 0 24px rgba(200, 150, 12, 0.75),
+    0 0 56px rgba(200, 150, 12, 0.35),
+    3px 3px 6px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+}
+
+.hero-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold-bright), var(--gold-dim), transparent);
+  z-index: 2;
+}
+
+/* ============================================================
+   GOLD DIVIDER
+   ============================================================ */
+
+.gold-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-dim) 25%, var(--gold) 50%, var(--gold-dim) 75%, transparent 100%);
+  margin: 0;
+}
+
+.divider-gem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 0.6rem;
+  background: var(--bg-navy);
+  padding: 0 0.75rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+
+.section { padding: 2.75rem 0; }
+
+.section-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.section-label-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-dim);
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+  background: rgba(200, 150, 12, 0.06);
+}
+
+.section-label-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--text-white);
+  white-space: nowrap;
+}
+
+.header-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 150, 12, 0.4), transparent);
+}
+
+.section-cta-bar {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--bg-void);
+  border: 1px solid var(--gold-bright);
+}
+
+.btn-gold:hover {
+  background: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(200, 150, 12, 0.6);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold-text);
+  border: 1px solid var(--gold-dim);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(200, 150, 12, 0.07);
+}
+
+.full-width { width: 100%; display: block; }
+
+.link-arrow {
+  font-family: 'Cinzel', serif;
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-text);
+  transition: color 0.2s;
+}
+
+.link-arrow:hover { color: var(--gold-bright); }
+
+/* ============================================================
+   SESSION TAG
+   ============================================================ */
+
+.tag-session {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: #fff;
+  background: var(--crimson);
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ============================================================
+   ÚLTIMA SESSÃO
+   ============================================================ */
+
+.ultima-sessao-section {
+  background: linear-gradient(160deg, #060e1c 0%, #050d1a 100%);
+}
+
+.ultima-sessao-grid {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.featured-article {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-left: 3px solid var(--crimson);
+  padding: 1.75rem;
+}
+
+.featured-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--crimson-bright);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  text-shadow: 0 0 24px rgba(220, 30, 30, 0.25);
+}
+
+.featured-desc {
+  color: var(--text-parchment);
+  font-size: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.article-meta {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.87rem;
+  font-style: italic;
+  margin-bottom: 1.4rem;
+}
+
+/* A Mesa sidebar */
+
+.a-mesa-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-top: 2px solid var(--gold-dim);
+}
+
+.sidebar-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-text);
+  font-weight: 600;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid var(--border-dark);
+  background: rgba(200, 150, 12, 0.06);
+}
+
+.personagens-list {
+  padding: 0.5rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.personagens-list li {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--text-parchment);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.personagens-list li::before {
+  content: '▸ ';
+  color: var(--gold-dim);
+  font-size: 0.65rem;
+}
+
+/* ============================================================
+   SESSÕES ANTERIORES
+   ============================================================ */
+
+.sessoes-section { background: var(--bg-navy); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.session-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-left: 3px solid var(--crimson-dark);
+  padding: 1.25rem;
+  transition: border-left-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.session-card:hover {
+  border-left-color: var(--crimson);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1.35;
+  margin-bottom: 0.6rem;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-dark);
+  padding-top: 0.75rem;
+  margin-top: auto;
+}
+
+.card-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ============================================================
+   ENCICLOPÉDIA DO REINO
+   ============================================================ */
+
+.encyclopedia-section {
+  background: linear-gradient(160deg, #040b17 0%, #050d1a 100%);
+}
+
+.encyclopedia-grid {
+  display: grid;
+  grid-template-columns: 1fr 268px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.lore-entries { display: flex; flex-direction: column; }
+
+.lore-entry {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1rem;
+  border-bottom: 1px solid var(--border-dark);
+  align-items: flex-start;
+  transition: background 0.2s;
+}
+
+.lore-entry:hover { background: rgba(255,255,255,0.018); }
+
+.tag-lore {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.tag-dragao  { background: var(--crimson-dark); color: #ffcccc; border: 1px solid var(--crimson); }
+.tag-lore-tipo { background: #12206a; color: #9ab8ff; border: 1px solid #2040b0; }
+.tag-grimorio  { background: #28184a; color: #c8a0ff; border: 1px solid #5030a0; }
+
+.lore-content h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 0.25rem;
+}
+
+.lore-content p {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.lore-content strong { color: var(--crimson-bright); font-style: normal; }
+
+.ruina-banner {
+  margin-top: 1.5rem;
+  background: linear-gradient(90deg, rgba(120, 10, 10, 0.7), rgba(60, 5, 5, 0.7));
+  border: 1px solid var(--crimson-dark);
+  border-left: 3px solid var(--crimson);
+  padding: 0.75rem 1.25rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  color: var(--gold-text);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Próxima Sessão */
+
+.proxima-sessao-sidebar { position: sticky; top: 72px; }
+
+.sidebar-title-gold {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-text);
+  font-weight: 600;
+  padding: 0.8rem 1.25rem;
+  background: rgba(200, 150, 12, 0.1);
+  border: 1px solid var(--gold-dim);
+  border-bottom: none;
+}
+
+.next-session-card {
+  background: var(--bg-card);
+  border: 1px solid var(--gold-dim);
+  padding: 1.25rem;
+}
+
+.next-date {
+  font-family: 'Cinzel', serif;
+  font-size: 0.88rem;
+  color: var(--text-parchment);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.next-time {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: 2rem;
+  color: var(--gold-bright);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 12px rgba(200, 150, 12, 0.45);
+}
+
+.next-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 1.25rem;
+}
+
+.next-details li {
+  font-size: 0.87rem;
+  color: var(--text-parchment);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.next-details li.danger-label {
+  color: var(--crimson-bright);
+  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   QUOTE SECTION
+   ============================================================ */
+
+.quote-section {
+  background: linear-gradient(180deg, var(--bg-navy) 0%, #020810 100%);
+  padding: 4.5rem 0;
+}
+
+.quote-container {
+  text-align: center;
+  max-width: 760px;
+}
+
+.quote-ornament {
+  color: var(--gold-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  margin-bottom: 1.75rem;
+}
+
+.main-quote {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold-pale);
+  line-height: 1.7;
+  text-shadow: 0 0 24px rgba(200, 150, 12, 0.25);
+  margin-bottom: 1.75rem;
+}
+
+.quote-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  margin: 0 auto 1.75rem;
+  width: 55%;
+}
+
+.quote-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.site-footer {
+  background: var(--bg-void);
+  border-top: 2px solid var(--gold-dim);
+  padding: 3.5rem 0 1.75rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-text);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-list { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.footer-list a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+  line-height: 1.5;
+}
+
+.footer-list a:hover { color: var(--text-secondary); }
+
+.footer-bottom {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.footer-logo-mark {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  color: var(--gold-dim);
+  margin-bottom: 0.6rem;
+  text-shadow: 0 0 12px rgba(200, 150, 12, 0.3);
+}
+
+/* ============================================================
+   STARS
+   ============================================================ */
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: star-pulse var(--dur, 3s) ease-in-out infinite var(--dly, 0s);
+  opacity: 0;
+}
+
+@keyframes star-pulse {
+  0%,100% { opacity: 0; transform: scale(0.8); }
+  50%      { opacity: var(--op, 0.6); transform: scale(1); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 960px) {
+  .ultima-sessao-grid   { grid-template-columns: 1fr; }
+  .cards-grid           { grid-template-columns: 1fr 1fr; }
+  .encyclopedia-grid    { grid-template-columns: 1fr; }
+  .proxima-sessao-sidebar { position: static; }
+  .footer-grid          { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .nav-list        { flex-wrap: wrap; }
+  .nav-link        { padding: 0.7rem 0.9rem; }
+  .hero            { padding: 3.5rem 1.5rem 3rem; min-height: 320px; }
+  .hero-logo       { width: 80px; height: 80px; }
+  .cards-grid      { grid-template-columns: 1fr; }
+  .footer-grid     { grid-template-columns: 1fr 1fr; }
+  .featured-title  { font-size: 1.5rem; }
+}
